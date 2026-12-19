@@ -9,6 +9,13 @@ education_timeline:
     position: Creative Media and Game Technologies (Programming Track)
     detail: 
 experience_timeline:
+  - date: 2026 - 2027
+    title: Guerrilla Games
+    position: Decima Editor Programmer Intern
+    detail: |
+        - Exposed Decima's in-house UI framework to a Python API, letting developers build GUI applications in Python
+        - Contributed to in-editor Python integration, enabling Python-defined UI extensions
+        - Extended the documentation browser with Perforce-integrated drag-and-drop file moves and automatic link patching
   - date: 2024 - present
     title: Techniekmaker
     position: Junior Project Officer

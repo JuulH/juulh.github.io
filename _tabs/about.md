@@ -40,7 +40,7 @@ experience_timeline:
 			Hi, I'm Juul, an Engine & Tools programmer studying Creative Media and Game Technologies at Breda University of Applied Sciences. I focus on building reliable engine features, editor tools, and pipelines that make teams faster and games more stable. I enjoy working at the intersection of low level systems and practical workflows, collaborating closely with artists and designers to ship tools that solve real problems.
 		</p>
 		<p class="about-intro">
-			I am currently looking for an internship starting Summer 2026.
+			I am currently looking for an internship in the second semester, starting February 2027.
 		</p>
 	</div>
 </div>

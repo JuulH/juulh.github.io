@@ -4,7 +4,7 @@ description: A custom programming language & interpreter for programming games i
 image: /assets/img/projects/scriptkit-interpreter.gif
 tags: [C++, Unreal Engine, Solo Project]
 order: 0
-date: 2024-01-15
+date: 2026-01-14
 # github: https://github.com/yourusername/project-name
 # demo: https://project-demo.com
 team_size: Solo

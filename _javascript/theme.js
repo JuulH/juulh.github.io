@@ -7,7 +7,10 @@ class Theme {
   static #modeKey = 'mode';
   static #modeAttr = 'data-mode';
   static #darkMedia = window.matchMedia('(prefers-color-scheme: dark)');
-  static switchable = !document.documentElement.hasAttribute(this.#modeAttr);
+  // The site pins a default via `theme_mode` in _config.yml (data-mode is rendered
+  // on <html>), but the toggle must still work and persist across pages.
+  static switchable = true;
+  static #pinnedDefault = document.documentElement.hasAttribute(this.#modeAttr);
 
   static get DARK() {
     return 'dark';
@@ -40,7 +43,7 @@ class Theme {
 
   static get #mode() {
     return (
-      sessionStorage.getItem(this.#modeKey) ||
+      localStorage.getItem(this.#modeKey) ||
       document.documentElement.getAttribute(this.#modeAttr)
     );
   }
@@ -78,14 +81,17 @@ class Theme {
       return;
     }
 
-    this.#darkMedia.addEventListener('change', () => {
-      const lastMode = this.#mode;
-      this.#clearMode();
+    // Follow system changes only when no default theme is pinned
+    if (!this.#pinnedDefault) {
+      this.#darkMedia.addEventListener('change', () => {
+        const lastMode = this.#mode;
+        this.#clearMode();
 
-      if (lastMode !== this.visualState) {
-        this.#notify();
-      }
-    });
+        if (lastMode !== this.visualState) {
+          this.#notify();
+        }
+      });
+    }
 
     if (!this.#hasMode) {
       return;
@@ -113,17 +119,17 @@ class Theme {
 
   static #setDark() {
     document.documentElement.setAttribute(this.#modeAttr, this.DARK);
-    sessionStorage.setItem(this.#modeKey, this.DARK);
+    localStorage.setItem(this.#modeKey, this.DARK);
   }
 
   static #setLight() {
     document.documentElement.setAttribute(this.#modeAttr, this.LIGHT);
-    sessionStorage.setItem(this.#modeKey, this.LIGHT);
+    localStorage.setItem(this.#modeKey, this.LIGHT);
   }
 
   static #clearMode() {
     document.documentElement.removeAttribute(this.#modeAttr);
-    sessionStorage.removeItem(this.#modeKey);
+    localStorage.removeItem(this.#modeKey);
   }
 
   /**
